@@ -43,6 +43,12 @@
   margin-bottom: 12px;
 }
 
+img.login-icon {
+  display: inline-block;
+  width: 64px;
+  height: 64px;
+}
+
 .login-dots {
   display: flex;
   justify-content: center;

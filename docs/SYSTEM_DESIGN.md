@@ -1,4 +1,4 @@
-# QR Menu — System Design (v3)
+# Dinelume — System Design (v3)
 
 This document has two parts:
 

@@ -1,7 +1,7 @@
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { NAV_ITEMS, MESSAGES, ROUTES } from '../constants';
+import { NAV_ITEMS, MESSAGES, ROUTES, LOGO_URL } from '../constants';
 import { RestaurantStatusBanner } from './RestaurantStatusBanner';
 import { SetupStepBanner } from './SetupStepBanner';
 import { TableAlertNotifier } from './TableAlertNotifier';
@@ -59,13 +59,16 @@ const Layout = () => {
         >
           ☰
         </button>
-        <span className="mobile-topbar-title">🍽️ {MESSAGES.APP_TITLE}</span>
+        <span className="mobile-topbar-title">
+          <img className="mobile-topbar-logo" src={LOGO_URL} alt="" />
+          {MESSAGES.APP_TITLE}
+        </span>
       </header>
       {drawerOpen && <div className="sidebar-backdrop" onClick={closeDrawer} />}
 
       <aside className={`sidebar ${drawerOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar-header">
-          <div className="sidebar-logo">🍽️</div>
+          <img className="sidebar-logo" src={LOGO_URL} alt="" />
           <h1 className="sidebar-title">{MESSAGES.APP_TITLE}</h1>
           <button className="sidebar-close" onClick={closeDrawer} aria-label={LAYOUT_TEXT.CLOSE_MENU}>
             ✕

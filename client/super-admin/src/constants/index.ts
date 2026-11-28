@@ -120,7 +120,7 @@ const CURRENCY = '₹';
 
 const MESSAGES = {
   APP_TITLE: 'Super Admin',
-  LOGIN_TITLE: 'QR Menu — Platform Console',
+  LOGIN_TITLE: 'Dinelume — Platform Console',
   LOGIN_SUBTITLE: 'Review restaurant onboarding, approve requests and manage suspensions.',
   LOGIN_BUTTON: 'Sign in with Google',
   ACCESS_DENIED_TITLE: 'Access denied',
@@ -134,8 +134,12 @@ const MESSAGES = {
   REASON_PLACEHOLDER: 'e.g. FSSAI licence verified on call',
 };
 
+/** The Dinelume logo (public/logo.svg; also the favicon). */
+const LOGO_URL = `${import.meta.env.BASE_URL}logo.svg`;
+
 export {
   API_BASE_URL,
+  LOGO_URL,
   ROUTES,
   API_ENDPOINTS,
   RESTAURANT_STATUS,

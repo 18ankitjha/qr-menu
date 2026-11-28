@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Navigate, useSearchParams } from 'react-router-dom';
-import { MESSAGES, ROUTES } from '../constants';
+import { MESSAGES, ROUTES, LOGO_URL } from '../constants';
 import { getErrorMessage } from '../services/api';
 import './Login.css';
 
@@ -60,7 +60,7 @@ const Login = () => {
     <div className="login-page">
       <div className="login-card">
         <div className="login-visual">
-          <div className="login-icon">🍽️</div>
+          <img className="login-icon" src={LOGO_URL} alt="" />
           <div className="login-dots">
             <span /><span /><span />
           </div>

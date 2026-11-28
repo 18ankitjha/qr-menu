@@ -28,7 +28,7 @@ const PAGE_CONSTANTS = {
   },
   GPS_SECTION: 'GPS Anti-Spam Settings',
   GPS_DESC: 'Set the location and radius within which customers can place orders.',
-  SUCCESS_REGISTER: 'Restaurant registered! It is now waiting for approval from the QR Menu team.',
+  SUCCESS_REGISTER: 'Restaurant registered! It is now waiting for approval from the Dinelume team.',
   SUCCESS_UPDATE: 'Restaurant updated!',
   SUCCESS_GPS: 'GPS settings updated!',
   BTN_REGISTER: 'Register Restaurant',

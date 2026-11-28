@@ -56,8 +56,8 @@ tr{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:12
 
 const devNotesPage = () =>
   page(
-    'QR Menu — local dev notes',
-    `<h1>QR Menu — local dev notes</h1>
+    'Dinelume — local dev notes',
+    `<h1>Dinelume — local dev notes</h1>
 <p>The public landing page is at <a href="/">/</a>. This page is only served by the local dev gateway.</p>
 <h2>Who logs in where</h2>
 <table>
@@ -149,7 +149,7 @@ server.on('upgrade', (req, socket, head) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`QR Menu dev gateway → http://localhost:${PORT}`);
+  console.log(`Dinelume dev gateway → http://localhost:${PORT}`);
   for (const route of ROUTES) {
     console.log(`  ${route.prefix.padEnd(13)} → ${route.target}  (${route.name})`);
   }

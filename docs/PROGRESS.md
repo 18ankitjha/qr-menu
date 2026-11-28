@@ -1,4 +1,4 @@
-# QR Menu — Project Progress & Context
+# Dinelume — Project Progress & Context
 
 > Living handoff document: what exists, what was done, what is planned, and how to run it.
 > Keep it updated at the end of each work session. **Last updated: 22 Nov 2026.**
@@ -775,6 +775,15 @@ order. Dish details are cached 60 s (`DISH_CACHE_MS`).
   `/` opens Orders. It still shows once, right after the last step, as the "setup complete" screen ("Go to Orders").
 - **Simpler category adding:** "+ Add Category" always makes a top-level category; ➕ on a row adds inside that row (no
   parent picker). Only Edit has "Move inside" to move a category.
+
+### 6d.20 Renamed to Dinelume + logo
+
+- **Name:** every user-facing "QR Menu" is now "Dinelume" (page titles, login screens, sidebars, landing page,
+  approval/suspension messages, dev gateway, docs, package names, `.env.example` DB name).
+- **Logo:** original SVG (white serving dome + spark on an orange tile) at `client/<app>/public/logo.svg`, used as the
+  favicon and via `LOGO_URL` in the admin/super-admin sidebar, mobile top bar and login. Landing has it inline.
+- **Kept on purpose (renaming breaks live data):** Cloudinary folder `qr-menu/…`, the staff-PIN key info
+  `qr-menu:staff-pin:v1`, diners' localStorage keys `qr_menu_*`, the Render service name, the repo/folder name.
 
 ---
 

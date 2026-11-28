@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { MESSAGES, NAV_ITEMS, ROUTES } from '../constants';
+import { MESSAGES, NAV_ITEMS, ROUTES, LOGO_URL } from '../constants';
 import './Layout.css';
 import './ui.css';
 
@@ -50,7 +50,7 @@ const Layout = () => {
         >
           ☰
         </button>
-        <span className="mobile-topbar-logo">🛡️</span>
+        <img className="mobile-topbar-logo" src={LOGO_URL} alt="" />
         <span className="mobile-topbar-title">{MESSAGES.APP_TITLE}</span>
       </header>
 
@@ -58,7 +58,7 @@ const Layout = () => {
 
       <aside id="admin-sidebar" className={`sidebar ${drawerOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar-header">
-          <div className="sidebar-logo">🛡️</div>
+          <img className="sidebar-logo" src={LOGO_URL} alt="" />
           <h1 className="sidebar-title">{MESSAGES.APP_TITLE}</h1>
         </div>
 

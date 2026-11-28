@@ -18,12 +18,12 @@ const BANNERS: Record<BannerStatus, { tone: 'info' | 'danger'; title: string; bo
   SUSPENDED: {
     tone: 'danger',
     title: '⛔ Restaurant suspended',
-    body: 'Customers cannot open your menu or place orders. Contact the QR Menu team to resolve this.',
+    body: 'Customers cannot open your menu or place orders. Contact the Dinelume team to resolve this.',
   },
   REJECTED: {
     tone: 'danger',
     title: '✖ Onboarding request rejected',
-    body: 'Your restaurant was not approved. Contact the QR Menu team if you think this is a mistake.',
+    body: 'Your restaurant was not approved. Contact the Dinelume team if you think this is a mistake.',
   },
 };
 

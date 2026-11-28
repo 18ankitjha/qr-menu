@@ -1,8 +1,8 @@
 {
-  "name": "qr-menu-idea",
+  "name": "dinelume",
   "version": "1.0.0",
   "private": true,
-  "description": "QR Menu Smart Ordering System — Monorepo",
+  "description": "Dinelume Smart Ordering System — Monorepo",
   "scripts": {
     "dev:server": "cd server && npm run dev",
     "dev:admin": "cd client/admin && npm run dev",

@@ -33,8 +33,10 @@
 }
 
 .sidebar-logo {
-  font-size: 28px;
-  line-height: 1;
+  display: block;
+  flex: none;
+  width: 32px;
+  height: 32px;
 }
 
 .sidebar-title {
@@ -226,8 +228,18 @@
   }
 
   .mobile-topbar-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-size: 16px;
     font-weight: 700;
+  }
+
+  .mobile-topbar-logo {
+    display: block;
+    flex: none;
+    width: 26px;
+    height: 26px;
   }
 
   .sidebar {

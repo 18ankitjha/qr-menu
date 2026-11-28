@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QR Menu — scan-to-order for restaurants</title>
-<meta name="description" content="QR Menu lets diners scan a table QR to browse your menu, order together and call a waiter — with a live kitchen board and one-tap bills for your staff.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+<title>Dinelume — scan-to-order for restaurants</title>
+<meta name="description" content="Dinelume lets diners scan a table QR to browse your menu, order together and call a waiter — with a live kitchen board and one-tap bills for your staff.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='dl-bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FF9A3D'/><stop offset='1' stop-color='%23E5482B'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23dl-bg)'/><path d='M17 41a15 15 0 0 1 30 0Z' fill='%23fff'/><circle cx='32' cy='24.5' r='2.6' fill='%23fff'/><rect x='12' y='43' width='40' height='4.5' rx='2.25' fill='%23fff'/><path d='M47 8.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9Z' fill='%23FFF1C9'/></svg>">
 <!-- Served at "/" by the API server in production and by the dev gateway locally. Keep it self-contained. -->
 <style>
 :root{--accent:#ff6b35;--accent-dark:#e85a24;--ink:#111827;--muted:#4b5563;--soft:#fff7f2;--line:#f1e4dc;--radius:18px}
@@ -26,7 +26,7 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid #f3f4f6}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
-.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-size:18px}
+.brand-mark{display:block;width:34px;height:34px;flex:none}
 .nav-links{display:flex;align-items:center;gap:22px;font-size:15px}
 .nav-links a{text-decoration:none;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
@@ -137,7 +137,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><span class="brand-mark">🍽️</span>QR Menu</a>
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset="1" stop-color="#E5482B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#dl-bg)"/><path d="M17 41a15 15 0 0 1 30 0Z" fill="#fff"/><circle cx="32" cy="24.5" r="2.6" fill="#fff"/><rect x="12" y="43" width="40" height="4.5" rx="2.25" fill="#fff"/><path d="M47 8.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9Z" fill="#FFF1C9"/></svg>Dinelume</a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
@@ -281,7 +281,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
 
 <footer>
   <div class="wrap foot">
-    <span>© QR Menu · Scan-to-order for restaurants</span>
+    <span>© Dinelume · Scan-to-order for restaurants</span>
     <span><a href="#how">How it works</a><a href="#features">Features</a><a href="/admin/login">Owner sign in</a><a href="/admin/login?staff=1">Staff login</a></span>
   </div>
 </footer>

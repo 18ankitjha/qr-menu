@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { MESSAGES, ROUTES } from '../constants';
+import { MESSAGES, ROUTES, LOGO_URL } from '../constants';
 import './Login.css';
 
 // ============================================================
@@ -33,7 +33,7 @@ const Login = () => {
     <div className="login-page">
       <div className="login-card">
         <div className="login-visual">
-          <div className="login-icon">{denied ? '⛔' : '🛡️'}</div>
+          {denied ? <div className="login-icon">⛔</div> : <img className="login-icon" src={LOGO_URL} alt="" />}
         </div>
         <h1 className="login-title">{denied ? MESSAGES.ACCESS_DENIED_TITLE : MESSAGES.LOGIN_TITLE}</h1>
         <p className="login-subtitle">

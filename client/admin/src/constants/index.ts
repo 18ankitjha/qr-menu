@@ -206,8 +206,8 @@ const SETUP_STEPS = [
 ] as const;
 
 const MESSAGES = {
-  APP_TITLE: 'QR Menu Admin',
-  LOGIN_TITLE: 'Welcome to QR Menu',
+  APP_TITLE: 'Dinelume Admin',
+  LOGIN_TITLE: 'Welcome to Dinelume',
   LOGIN_SUBTITLE: 'Manage your restaurant, menu, and orders — all in one place.',
   LOGIN_BUTTON: 'Sign in with Google',
   NO_RESTAURANT_TITLE: 'Register Your Restaurant',
@@ -224,9 +224,13 @@ const MESSAGES = {
   ERROR_GENERIC: 'Something went wrong. Please try again.',
 } ;
 
+/** The Dinelume logo (public/logo.svg; also the favicon). */
+const LOGO_URL = `${import.meta.env.BASE_URL}logo.svg`;
+
 export {
   API_BASE_URL,
   GOOGLE_CLIENT_ID,
+  LOGO_URL,
   ROUTES,
   API_ENDPOINTS,
   ORDER_STATUS,

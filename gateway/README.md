@@ -35,7 +35,7 @@ server + the four apps, then `npm start` runs the API, which also serves `client
 `NODE_ENV=production`). Same paths as the dev gateway, so cookies, Socket.IO and QR links need no extra config.
 
 App URLs, `QR_BASE_URL` and `GOOGLE_CALLBACK_URL` default to `PUBLIC_URL` → Render's `RENDER_EXTERNAL_URL`
-(e.g. `https://qr-menu.onrender.com`). Register `<that URL>/api/v1/auth/google/callback` in Google Cloud Console,
+(e.g. `https://dinelume.onrender.com`). Register `<that URL>/api/v1/auth/google/callback` in Google Cloud Console,
 allow `0.0.0.0/0` in MongoDB Atlas → Network Access, and regenerate table QRs after the first deploy (old ones
 encode the previous host). Free plan sleeps after ~15 min idle (first request then takes ~50 s).
 
@@ -52,7 +52,7 @@ runs behind the same host.
 
 ```nginx
 server {
-  server_name qrmenu.example.com;
+  server_name dinelume.example.com;
 
   location /api/       { proxy_pass http://127.0.0.1:5001; }
   location /socket.io/ {
@@ -63,22 +63,22 @@ server {
   }
 
   # Single-page apps: unknown paths fall back to that app's index.html
-  location /super-admin/ { alias /srv/qr-menu/super-admin/; try_files $uri $uri/ /super-admin/index.html; }
-  location /admin/       { alias /srv/qr-menu/admin/;       try_files $uri $uri/ /admin/index.html; }
-  location /kitchen/     { alias /srv/qr-menu/kitchen/;     try_files $uri $uri/ /kitchen/index.html; }
-  location /menu/        { alias /srv/qr-menu/menu/;        try_files $uri $uri/ /menu/index.html; }
+  location /super-admin/ { alias /srv/dinelume/super-admin/; try_files $uri $uri/ /super-admin/index.html; }
+  location /admin/       { alias /srv/dinelume/admin/;       try_files $uri $uri/ /admin/index.html; }
+  location /kitchen/     { alias /srv/dinelume/kitchen/;     try_files $uri $uri/ /kitchen/index.html; }
+  location /menu/        { alias /srv/dinelume/menu/;        try_files $uri $uri/ /menu/index.html; }
 }
 ```
 
 Matching server env (`.env`):
 
 ```
-CLIENT_ADMIN_URL=https://qrmenu.example.com/admin
-CLIENT_MENU_URL=https://qrmenu.example.com/menu
-CLIENT_KITCHEN_URL=https://qrmenu.example.com/kitchen
-CLIENT_SUPER_ADMIN_URL=https://qrmenu.example.com/super-admin
-QR_BASE_URL=https://qrmenu.example.com
-GOOGLE_CALLBACK_URL=https://qrmenu.example.com/api/v1/auth/google/callback   # also add it in Google Cloud Console
+CLIENT_ADMIN_URL=https://dinelume.example.com/admin
+CLIENT_MENU_URL=https://dinelume.example.com/menu
+CLIENT_KITCHEN_URL=https://dinelume.example.com/kitchen
+CLIENT_SUPER_ADMIN_URL=https://dinelume.example.com/super-admin
+QR_BASE_URL=https://dinelume.example.com
+GOOGLE_CALLBACK_URL=https://dinelume.example.com/api/v1/auth/google/callback   # also add it in Google Cloud Console
 ```
 
 Locally, `GOOGLE_CALLBACK_URL` stays `http://localhost:5001/api/v1/auth/google/callback` (already registered

@@ -10,6 +10,6 @@
 export const PREVIEW_PATH = '/menu/preview';
 
 export const PREVIEW_MESSAGE = {
-  READY: 'qr-menu-preview:ready',
-  DATA: 'qr-menu-preview:data',
+  READY: 'dinelume-preview:ready',
+  DATA: 'dinelume-preview:data',
 } as const;
