@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { MESSAGES } from '../constants';
 import type { ICartLine, IDish, ITableMenu } from '../types';
 import DishCard from './DishCard';
-import { buildMenuTree, tabsUnder, treeDepth } from '../utils/menu-tree.util';
+import { buildMenuTree, countDishes, findNode, type IMenuNode } from '../utils/menu-tree.util';
 
 interface Props {
   menu: ITableMenu;
@@ -39,25 +39,21 @@ const Chevron = () => (
 );
 
 /**
- * The menu: a sticky bar (search, Veg / Non-veg, category tabs that follow the scroll) over plain category sections.
- * Nested categories (up to 3 levels) adapt the layout — see utils/menu-tree.util.ts.
+ * The menu: a sticky bar (search, Veg / Non-veg, then category chips) over the categories as nested headings.
+ * "All" (default) shows the whole menu; a chip shows only that category. Searching looks through everything.
  * −/+ edit this diner's line in the live table cart: instant here, on everyone's phone a moment later.
  */
 const MenuTab = ({ menu, lines, me, canAdd, onSetMine }: Props) => {
-  // The full tree decides the layout, so filtering never makes the page jump between layouts
+  // Chips come from the unfiltered tree, so filtering never makes them jump around
   const fullTree = useMemo(() => buildMenuTree(menu.categories, (d) => d.isAvailable), [menu]);
   const [collapsed, setCollapsed] = useState<Set<string>>(() => new Set());
   const [diet, setDiet] = useState<DietFilter>('all');
   const [search, setSearch] = useState('');
-  /** Tab being read (a category id) */
-  const [active, setActive] = useState('');
-  /** Top switch pick when the menu has 3 levels (e.g. Food | Drinks) */
-  const [rootId, setRootId] = useState('');
+  /** Picked chip (a category id); '' = All */
+  const [pick, setPick] = useState('');
   const mainRef = useRef<HTMLElement>(null);
   const toolbarRef = useRef<HTMLDivElement>(null);
-  const tabsRef = useRef<HTMLElement>(null);
-  /** A tapped tab stays highlighted until the diner scrolls themselves (the page may not reach that section). */
-  const pinnedRef = useRef(false);
+  const chipsRef = useRef<HTMLElement>(null);
   const query = search.trim().toLowerCase();
 
   // dishId → { mine, others, who } from the live cart
@@ -80,60 +76,29 @@ const MenuTab = ({ menu, lines, me, canAdd, onSetMine }: Props) => {
     () => buildMenuTree(menu.categories, (d) => d.isAvailable && matches(d, diet, query)),
     [menu, diet, query]
   );
-  // A switch only for 3-level menus with several top categories; searching looks through everything
-  const useSwitch = !query && treeDepth(fullTree) >= 3 && fullTree.length > 1;
-  const root = useSwitch ? roots.find((r) => r.cat._id === rootId) ?? roots[0] : undefined;
-  const tabs = useMemo(() => {
-    // One top category with sub-categories (e.g. only "Food"): skip it and start one level down
-    const parent = root ?? (!query && roots.length === 1 && roots[0].children.length > 0 ? roots[0] : null);
-    return tabsUnder(parent, roots);
-  }, [root, roots, query]);
-  const visible = useMemo(() => tabs.flatMap((t) => t.sections), [tabs]);
 
-  // Highlight the category being read: the last section whose top has passed under the sticky bar
-  useEffect(() => {
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      if (pinnedRef.current) return;
-      const line = (toolbarRef.current?.getBoundingClientRect().bottom ?? 0) + 12;
-      // Scrolled to the very end: the last sections can't reach the top, so the last one counts as read
-      const atBottom =
-        window.scrollY > 0 && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
-      let current = visible[0]?.tabId ?? '';
-      for (const section of visible) {
-        const top = document.getElementById(sectionId(section.id))?.getBoundingClientRect().top;
-        if (top !== undefined && (top <= line || atBottom)) current = section.tabId;
-      }
-      setActive(current);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    const onUserScroll = () => {
-      pinnedRef.current = false;
-    };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('wheel', onUserScroll, { passive: true });
-    window.addEventListener('touchmove', onUserScroll, { passive: true });
-    window.addEventListener('keydown', onUserScroll);
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('wheel', onUserScroll);
-      window.removeEventListener('touchmove', onUserScroll);
-      window.removeEventListener('keydown', onUserScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, [visible]);
+  // Only one top category with sub-categories (e.g. just "Food"): its sub-categories become the chips
+  const skipped = fullTree.length === 1 && fullTree[0].children.length > 0 ? fullTree[0] : null;
+  const chips = skipped
+    ? [...(skipped.dishes.length ? [skipped.cat] : []), ...skipped.children.map((n) => n.cat)]
+    : fullTree.map((n) => n.cat);
+  const activeChip = query ? '' : pick;
 
-  // Keep the highlighted tab in view
+  const shown = useMemo((): IMenuNode[] => {
+    if (!activeChip) return roots;
+    const node = findNode(roots, activeChip);
+    if (!node) return [];
+    // The skipped top category's own chip shows just its own dishes
+    return [node.cat._id === skipped?.cat._id ? { ...node, children: [] } : node];
+  }, [roots, activeChip, skipped]);
+
+  // Keep the picked chip in view
   useEffect(() => {
-    const tabs = tabsRef.current;
-    const tab = tabs?.querySelector<HTMLElement>(`[data-category="${active}"]`);
-    if (!tabs || !tab) return;
-    tabs.scrollTo({ left: tab.offsetLeft - (tabs.clientWidth - tab.offsetWidth) / 2, behavior: 'smooth' });
-  }, [active]);
+    const bar = chipsRef.current;
+    const chip = bar?.querySelector<HTMLElement>(`[data-category="${activeChip}"]`);
+    if (!bar || !chip) return;
+    bar.scrollTo({ left: chip.offsetLeft - (bar.clientWidth - chip.offsetWidth) / 2, behavior: 'smooth' });
+  }, [activeChip]);
 
   if (fullTree.length === 0) return <p className="empty-note">{MESSAGES.MENU_EMPTY}</p>;
 
@@ -145,54 +110,66 @@ const MenuTab = ({ menu, lines, me, canAdd, onSetMine }: Props) => {
       return next;
     });
 
-  const jumpTo = (tabId: string) => {
-    const id = tabs.find((t) => t.id === tabId)?.sections[0]?.id;
-    if (!id) return;
-    pinnedRef.current = true;
-    setActive(tabId);
-    setCollapsed((prev) => {
-      if (!prev.has(id)) return prev;
-      const next = new Set(prev);
-      next.delete(id);
-      return next;
-    });
-    // After the section opens: scroll so its heading sits just under the sticky bar
-    requestAnimationFrame(() => {
-      const section = document.getElementById(sectionId(id));
-      if (!section) return;
-      const barHeight = toolbarRef.current?.offsetHeight ?? 0;
-      window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - barHeight + 1, behavior: 'smooth' });
-    });
-  };
-
   const toggleDiet = (value: DietFilter) => setDiet((d) => (d === value ? 'all' : value));
 
-  const switchRoot = (id: string) => {
-    setRootId(id);
-    pinnedRef.current = false;
-    // Start the new part of the menu from its top
+  const choose = (id: string) => {
+    setPick(id);
+    setSearch('');
+    // Start the picked part of the menu from its top
     const menuTop = (mainRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - (toolbarRef.current?.offsetHeight ?? 0);
     if (window.scrollY > menuTop) window.scrollTo({ top: menuTop });
+  };
+
+  // A category heading, its own dishes, then its sub-categories one level smaller
+  const renderGroup = (node: IMenuNode, level: number) => {
+    const id = node.cat._id;
+    // While searching, every match shows even in a closed section
+    const expanded = !!query || !collapsed.has(id);
+    return (
+      <section
+        key={id}
+        id={sectionId(id)}
+        className={`menu-section menu-section--l${level} ${level > 1 ? 'menu-section--sub' : ''} ${expanded ? 'menu-section--open' : ''}`}
+      >
+        <button className="menu-section-head" onClick={() => toggle(id)} aria-expanded={expanded}>
+          <span className="menu-section-title">{node.cat.name}</span>
+          <span className="menu-section-count">{countDishes(node)}</span>
+          <span className="menu-section-chevron">
+            <Chevron />
+          </span>
+        </button>
+        {expanded && (
+          <>
+            {(node.dishes.length > 0 || node.cat.description) && (
+              <div className="dish-list">
+                {node.cat.description && <p className="menu-section-desc">{node.cat.description}</p>}
+                {node.dishes.map((dish) => {
+                  const { mine = 0, others = 0, names = [] } = quantities.get(dish._id) ?? {};
+                  return (
+                    <DishCard
+                      key={dish._id}
+                      dish={dish}
+                      othersQuantity={others}
+                      othersNames={names}
+                      myQuantity={mine}
+                      canAdd={canAdd}
+                      onAdd={() => onSetMine(dish._id, mine + 1)}
+                      onRemoveOne={() => onSetMine(dish._id, mine - 1)}
+                    />
+                  );
+                })}
+              </div>
+            )}
+            {node.children.map((child) => renderGroup(child, level + 1))}
+          </>
+        )}
+      </section>
+    );
   };
 
   return (
     <>
       <div className="menu-toolbar" ref={toolbarRef}>
-        {useSwitch && roots.length > 0 && (
-          <div className="cat-switch" role="tablist" aria-label={MESSAGES.MENU_PARTS}>
-            {roots.map((r) => (
-              <button
-                key={r.cat._id}
-                role="tab"
-                aria-selected={root?.cat._id === r.cat._id}
-                className={`cat-switch-btn ${root?.cat._id === r.cat._id ? 'cat-switch-btn--active' : ''}`}
-                onClick={() => switchRoot(r.cat._id)}
-              >
-                {r.cat.name}
-              </button>
-            ))}
-          </div>
-        )}
         <div className="filter-row">
           <label className="search-box">
             <SearchIcon />
@@ -227,16 +204,17 @@ const MenuTab = ({ menu, lines, me, canAdd, onSetMine }: Props) => {
           </button>
         </div>
 
-        {tabs.length > 1 && (
-          <nav className="cat-tabs" ref={tabsRef} aria-label={MESSAGES.CATEGORIES}>
-            {tabs.map((tab) => (
+        {chips.length > 1 && (
+          <nav className="cat-tabs" ref={chipsRef} aria-label={MESSAGES.CATEGORIES}>
+            {[{ _id: '', name: MESSAGES.ALL_CATEGORIES }, ...chips].map((cat) => (
               <button
-                key={tab.id}
-                data-category={tab.id}
-                className={`cat-tab ${active === tab.id ? 'cat-tab--active' : ''}`}
-                onClick={() => jumpTo(tab.id)}
+                key={cat._id || 'all'}
+                data-category={cat._id}
+                className={`cat-tab ${activeChip === cat._id ? 'cat-tab--active' : ''}`}
+                aria-pressed={activeChip === cat._id}
+                onClick={() => choose(cat._id)}
               >
-                {tab.name}
+                {cat.name}
               </button>
             ))}
           </nav>
@@ -244,42 +222,7 @@ const MenuTab = ({ menu, lines, me, canAdd, onSetMine }: Props) => {
       </div>
 
       <main className="menu-sections" ref={mainRef}>
-        {visible.length === 0 && <p className="empty-note">{MESSAGES.NO_MATCH}</p>}
-        {visible.map((cat) => {
-          // While searching, every match shows even in a closed section
-          const expanded = !!query || !collapsed.has(cat.id);
-          return (
-            <section key={cat.id} id={sectionId(cat.id)} className={`menu-section ${expanded ? 'menu-section--open' : ''}`}>
-              <button className="menu-section-head" onClick={() => toggle(cat.id)} aria-expanded={expanded}>
-                <span className="menu-section-title">{cat.name}</span>
-                <span className="menu-section-count">{cat.dishes.length}</span>
-                <span className="menu-section-chevron">
-                  <Chevron />
-                </span>
-              </button>
-              {expanded && (
-                <div className="dish-list">
-                  {cat.description && <p className="menu-section-desc">{cat.description}</p>}
-                  {cat.dishes.map((dish) => {
-                    const { mine = 0, others = 0, names = [] } = quantities.get(dish._id) ?? {};
-                    return (
-                      <DishCard
-                        key={dish._id}
-                        dish={dish}
-                        othersQuantity={others}
-                        othersNames={names}
-                        myQuantity={mine}
-                        canAdd={canAdd}
-                        onAdd={() => onSetMine(dish._id, mine + 1)}
-                        onRemoveOne={() => onSetMine(dish._id, mine - 1)}
-                      />
-                    );
-                  })}
-                </div>
-              )}
-            </section>
-          );
-        })}
+        {shown.length === 0 ? <p className="empty-note">{MESSAGES.NO_MATCH}</p> : shown.map((node) => renderGroup(node, 1))}
       </main>
     </>
   );

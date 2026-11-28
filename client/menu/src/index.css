@@ -321,8 +321,8 @@ button {
 .cat-tabs {
   position: relative; /* tabs' offsetLeft is measured from here */
   display: flex;
-  gap: 4px;
-  padding: 0 12px 10px;
+  gap: 6px;
+  padding: 0 16px 10px;
   overflow-x: auto;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -337,7 +337,7 @@ button {
   padding: 6px 14px;
   border: none;
   border-radius: 999px;
-  background: transparent;
+  background: var(--tint);
   font-size: 14px;
   font-weight: 600;
   color: var(--ink-2);
@@ -357,46 +357,79 @@ button {
   color: var(--on-primary, #fff);
 }
 
-/* Top switch for 3-level menus (e.g. Food | Drinks) */
-.cat-switch {
-  display: flex;
-  gap: 4px;
-  margin: 0 16px 10px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--tint);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.cat-switch::-webkit-scrollbar {
-  display: none;
-}
-
-.cat-switch-btn {
-  flex: 1 0 auto;
-  padding: 7px 14px;
-  border: none;
-  border-radius: 999px;
-  background: transparent;
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink-2);
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.cat-switch-btn--active {
-  background: var(--surface, #ffffff);
-  color: var(--ink, #1a1a1a);
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
-}
-
 /* ------- Category sections ------- */
 
-.menu-section + .menu-section {
+.menu-sections > .menu-section + .menu-section {
   border-top: 8px solid var(--tint);
+}
+
+.menu-section--l1.menu-section--open {
+  padding-bottom: 12px;
+}
+
+/* Sub-categories sit inside their parent, each level with its own look:
+   level 1 = big coloured title, level 2 = shaded bar, level 3 = indented with a coloured mark */
+.menu-section--sub {
+  margin: 0 16px;
+}
+
+.menu-section--sub > .menu-section-head,
+.menu-section--sub > .dish-list {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.menu-section--l2 {
+  margin-top: 10px;
+}
+
+.menu-section--l2 > .menu-section-head {
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--tint);
+  border-radius: 12px;
+}
+
+.menu-section--l2 > .menu-section-head .menu-section-title {
+  font-size: 16px;
+}
+
+.menu-section--sub .menu-section--sub {
+  margin: 4px 0 0 12px;
+}
+
+.menu-section--l3 > .menu-section-head {
+  align-items: center;
+  padding: 12px 0 6px;
+}
+
+.menu-section--l3 > .menu-section-head::before {
+  content: '';
+  flex: none;
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--primary, #FF6B35);
+}
+
+.menu-section--l3 > .menu-section-head .menu-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.menu-section--l3:not(.menu-section--open) > .menu-section-head {
+  padding-bottom: 12px;
+}
+
+/* Every arrow on one line: the shaded bar insets its arrow 14px, so the other levels do too */
+.menu-section--l1 > .menu-section-head {
+  padding-right: 30px;
+}
+
+.menu-section--l3 > .menu-section-head {
+  padding-right: 14px;
 }
 
 .menu-section-head {
@@ -413,7 +446,7 @@ button {
 }
 
 .menu-section-title {
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: -0.2px;
   color: var(--accent, var(--ink));
@@ -434,11 +467,12 @@ button {
   transition: transform 0.2s ease;
 }
 
-.menu-section--open .menu-section-chevron {
+/* Only this heading's own arrow: closed › , open ⌄ */
+.menu-section--open > .menu-section-head .menu-section-chevron {
   transform: none;
 }
 
-.menu-section:not(.menu-section--open) .menu-section-head {
+.menu-section--l1:not(.menu-section--open) > .menu-section-head {
   padding-bottom: 18px;
 }
 
@@ -1137,6 +1171,15 @@ button {
   .dish-list {
     padding-left: 24px;
     padding-right: 24px;
+  }
+
+  .menu-section--sub {
+    margin-left: 24px;
+    margin-right: 24px;
+  }
+
+  .menu-section--l1 > .menu-section-head {
+    padding-right: 38px;
   }
 
   .bottom-tabs {

@@ -2,11 +2,8 @@ import type { ICategoryWithDishes, IDish } from '../types';
 
 // ============================================================
 // Menu tree — categories arrive as a flat list with `parentId` (null = top level, max 3 levels).
-// The menu adapts to how deep the restaurant's tree is:
-//   1 level  → tabs = categories, each a section of dishes (classic menu)
-//   2 levels → tabs = top level, sections = the level below
-//   3 levels → a top switch (Food | Drinks), tabs = 2nd level, sections = 3rd level
-// A category with dishes of its own shows them in a section under its own name.
+// The menu shows it as nested headings (Main course → Breads, Vegetables); a category's own dishes
+// come first, then its sub-categories.
 // ============================================================
 
 /** Server rule (MAX_CATEGORY_DEPTH); also a guard against bad data loops. */
@@ -19,19 +16,6 @@ export interface IMenuNode {
   children: IMenuNode[];
 }
 
-export interface IMenuSection {
-  id: string;
-  name: string;
-  description?: string;
-  dishes: IDish[];
-  tabId: string;
-}
-
-export interface IMenuTab {
-  id: string;
-  name: string;
-  sections: IMenuSection[];
-}
 
 /** Active categories as a tree (a hidden category hides its branch). Branches with no matching dishes are dropped. */
 export const buildMenuTree = (cats: ICategoryWithDishes[], keepDish: (dish: IDish) => boolean): IMenuNode[] => {
@@ -56,22 +40,16 @@ export const buildMenuTree = (cats: ICategoryWithDishes[], keepDish: (dish: IDis
   return build('', 1);
 };
 
-export const treeDepth = (nodes: IMenuNode[]): number =>
-  nodes.length === 0 ? 0 : 1 + Math.max(...nodes.map((n) => treeDepth(n.children)));
+/** Dishes in a category and everything under it. */
+export const countDishes = (node: IMenuNode): number =>
+  node.dishes.length + node.children.reduce((sum, child) => sum + countDishes(child), 0);
 
-/** Every dish-holding category in a branch, in menu order. Sub-categories carry their parent's name ("Pizza · Italian") so it's clear where they belong. */
-const sectionsOf = (node: IMenuNode, tabId: string, prefix = ''): IMenuSection[] => {
-  const name = prefix ? `${prefix} · ${node.cat.name}` : node.cat.name;
-  const own: IMenuSection[] = node.dishes.length
-    ? [{ id: node.cat._id, name, description: node.cat.description, dishes: node.dishes, tabId }]
-    : [];
-  return [...own, ...node.children.flatMap((child) => sectionsOf(child, tabId, node.cat.name))];
-};
-
-/** Tabs for the categories under `parent` (or the top level). The parent's own dishes get the first tab. */
-export const tabsUnder = (parent: IMenuNode | null, roots: IMenuNode[]): IMenuTab[] => {
-  const items = parent
-    ? [...(parent.dishes.length ? [{ ...parent, children: [] }] : []), ...parent.children]
-    : roots;
-  return items.map((node) => ({ id: node.cat._id, name: node.cat.name, sections: sectionsOf(node, node.cat._id) }));
+/** The node with this category id, anywhere in the tree. */
+export const findNode = (nodes: IMenuNode[], id: string): IMenuNode | undefined => {
+  for (const node of nodes) {
+    if (node.cat._id === id) return node;
+    const hit = findNode(node.children, id);
+    if (hit) return hit;
+  }
+  return undefined;
 };

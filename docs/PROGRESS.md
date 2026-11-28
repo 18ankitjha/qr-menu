@@ -756,9 +756,13 @@ order. Dish details are cached 60 s (`DISH_CACHE_MS`).
   (`menu/dm/category.dm.ts`) checks the parent is in the same menu, no cycles, and depth ≤ `MAX_CATEGORY_DEPTH` (3,
   including the moved subtree). Deleting a category that still has sub-categories → 409. Public menu hides a whole
   branch when an ancestor is hidden. Admin Menu Builder shows an indented tree, "➕ Add sub-category", an
-  "Inside category" picker and a breadcrumb; Take Order drills down level by level. Customer menu adapts: flat →
-  tabs; 2 levels → tabs per top category; 3 levels → a top switch (Food / Drinks) + tabs, sections titled
-  "Italian · Pastas". Search spans everything.
+  "Inside category" picker and a breadcrumb; Take Order drills down level by level. Customer menu: search + Veg / Non-veg on top,
+  then chips "All · Drinks · Food" (picked chip uses the button colour). All (default) = whole menu scrolling;
+  a chip shows only that category. Categories show as nested headings (Main course → BREADS, VEGETABLES), not
+  "Main course · Breads". Each level looks different: level 1 big title, level 2 shaded bar, level 3 indented
+  uppercase with a button-colour mark, all in the heading colour, arrows on one line; each heading's arrow is › when closed, ⌄ when open. Bottom tab "Table cart"
+  uses a shopping-cart icon. One top category with sub-categories → its sub-categories become the chips. Search spans
+  everything.
 - **Bills date filter:** `GET /billing/getAll/:restaurantId?from=&to=` (ISO dates, `to` exclusive). Admin Bills page
   has Today (default) / Yesterday / Last 7 days / All time / Pick dates + a totals line.
 - **Order states trimmed (UI + transitions only):** in use: PLACED → DELIVERED / CANCELLED. CONFIRMED, COOKING,
@@ -770,8 +774,7 @@ order. Dish details are cached 60 s (`DISH_CACHE_MS`).
 - **Dashboard only during setup:** it is the Quick Setup guide, so once setup is complete it leaves the sidebar and
   `/` opens Orders. It still shows once, right after the last step, as the "setup complete" screen ("Go to Orders").
 - **Simpler category adding:** "+ Add Category" always makes a top-level category; ➕ on a row adds inside that row (no
-  parent picker). Only Edit has "Move inside" to move a category. Customer menu titles sub-category sections with
-  their parent ("Pizza · Italian") so it's clear they belong to that tab.
+  parent picker). Only Edit has "Move inside" to move a category.
 
 ---
 

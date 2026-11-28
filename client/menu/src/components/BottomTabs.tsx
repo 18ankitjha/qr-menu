@@ -33,8 +33,9 @@ const TABS: { id: TabId; icon: ReactNode; label: string }[] = [
     label: MESSAGES.TAB_CART,
     icon: (
       <Icon>
-        <path d="M6 7h12l-1 13H7L6 7Z" />
-        <path d="M9 7a3 3 0 0 1 6 0" />
+        <path d="M2.5 3h2.2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.1L21 7H5.6" />
+        <circle cx="9.5" cy="19.5" r="1.4" />
+        <circle cx="17" cy="19.5" r="1.4" />
       </Icon>
     ),
   },
