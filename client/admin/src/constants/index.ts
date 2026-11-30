@@ -206,8 +206,8 @@ const SETUP_STEPS = [
 ] as const;
 
 const MESSAGES = {
-  APP_TITLE: 'Dinelume Admin',
-  LOGIN_TITLE: 'Welcome to Dinelume',
+  APP_TITLE: 'Restaurant Admin',
+  LOGIN_TITLE: 'Welcome to DineLume',
   LOGIN_SUBTITLE: 'Manage your restaurant, menu, and orders — all in one place.',
   LOGIN_BUTTON: 'Sign in with Google',
   NO_RESTAURANT_TITLE: 'Register Your Restaurant',
@@ -224,13 +224,18 @@ const MESSAGES = {
   ERROR_GENERIC: 'Something went wrong. Please try again.',
 } ;
 
-/** The Dinelume logo (public/logo.svg; also the favicon). */
+/** The DineLume logo (public/logo.svg; also the favicon) and its version for dark backgrounds. */
 const LOGO_URL = `${import.meta.env.BASE_URL}logo.svg`;
+const LOGO_DARK_URL = `${import.meta.env.BASE_URL}logo-dark.svg`;
+/** The wordmark: "Dine" + "Lume" in brand orange. */
+const BRAND = { DINE: 'Dine', LUME: 'Lume' } as const;
 
 export {
   API_BASE_URL,
   GOOGLE_CLIENT_ID,
   LOGO_URL,
+  LOGO_DARK_URL,
+  BRAND,
   ROUTES,
   API_ENDPOINTS,
   ORDER_STATUS,

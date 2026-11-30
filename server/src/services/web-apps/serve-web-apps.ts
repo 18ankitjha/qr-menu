@@ -4,13 +4,14 @@ import express, { Express, Request, Response, NextFunction } from 'express';
 import { logger } from '../../utils/logger';
 
 // ============================================================
-// Production: the API server also serves the four built front-ends, each under its own path
+// Production: the API server also serves the built front-ends, each under its own path
 // (same layout as the dev gateway), so the whole system is one service on one host.
-//   /admin/  /menu/  /kitchen/  /super-admin/   → client/<app>/dist (single-page apps)
+//   /admin/  /menu/  /super-admin/              → client/<app>/dist (single-page apps)
+//   (/kitchen/ is PAUSED — live kitchen board not in scope yet; add 'kitchen' back to APP_PATHS to serve it)
 //   /                                           → client/landing/index.html (static, shared with the dev gateway)
 // ============================================================
 
-const APP_PATHS = ['super-admin', 'admin', 'kitchen', 'menu'] as const;
+const APP_PATHS = ['super-admin', 'admin', /* 'kitchen', — paused */ 'menu'] as const;
 
 // server/{src|dist}/services/web-apps → repo root → client/
 const CLIENT_ROOT = path.resolve(__dirname, '../../../../client');

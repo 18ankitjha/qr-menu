@@ -59,6 +59,7 @@ export const env: IEnvConfig = {
   // App URLs include their path on the shared host (dev gateway :8080 / reverse proxy in production)
   CLIENT_ADMIN_URL: getEnvVar('CLIENT_ADMIN_URL', `${PUBLIC_URL}/admin`),
   CLIENT_MENU_URL: getEnvVar('CLIENT_MENU_URL', `${PUBLIC_URL}/menu`),
+  // Kitchen board is PAUSED (not built or served); kept so it can be switched back on.
   CLIENT_KITCHEN_URL: getEnvVar('CLIENT_KITCHEN_URL', `${PUBLIC_URL}/kitchen`),
   CLIENT_SUPER_ADMIN_URL: getEnvVar('CLIENT_SUPER_ADMIN_URL', `${PUBLIC_URL}/super-admin`),
   // Host only — QR codes encode `${QR_BASE_URL}/menu/t/<qrToken>`
@@ -75,7 +76,7 @@ export const env: IEnvConfig = {
 /** Distinct origins (scheme + host + port) of the front-end apps, for CORS. Paths are not part of an origin. */
 export const CLIENT_ORIGINS: string[] = [
   ...new Set(
-    [env.CLIENT_ADMIN_URL, env.CLIENT_MENU_URL, env.CLIENT_KITCHEN_URL, env.CLIENT_SUPER_ADMIN_URL].map(
+    [env.CLIENT_ADMIN_URL, env.CLIENT_MENU_URL, /* env.CLIENT_KITCHEN_URL (kitchen board paused), */ env.CLIENT_SUPER_ADMIN_URL].map(
       (url) => new URL(url).origin
     )
   ),

@@ -273,8 +273,9 @@ const seed = async () => {
     console.log(`  Table 2 ID    : ${tables[1]._id}`);
     console.log(`\n  Customer Menu URL:`);
     console.log(`  http://localhost:8080/menu/${restaurant._id}/${tables[0]._id}`);
-    console.log(`\n  Kitchen Display URL:`);
-    console.log(`  http://localhost:8080/kitchen/?restaurant=${restaurant._id}`);
+    // Kitchen board is paused:
+    // console.log(`\n  Kitchen Display URL:`);
+    // console.log(`  http://localhost:8080/kitchen/?restaurant=${restaurant._id}`);
 
     console.log(`\n${SEED.LOG_DONE}`);
     process.exit(0);

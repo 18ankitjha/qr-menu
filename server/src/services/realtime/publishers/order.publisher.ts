@@ -4,7 +4,8 @@ import { publish } from './publish';
 import { tableChanged } from './table.publisher';
 
 // ============================================================
-// Order publisher — staff screens + kitchen board + the diners at that table.
+// Order publisher — staff screens + the diners at that table.
+// (The kitchen board room is paused; add ROOMS.kitchen(restaurantId) back to the publish list to re-enable it.)
 // ============================================================
 
 interface IOrderLike {
@@ -22,16 +23,16 @@ const signalOf = (order: IOrderLike): IOrderSignal => ({
   status: order.status,
 });
 
-const toStaffAndKitchen = (order: IOrderLike, event: string, by?: string) => {
+const toStaff = (order: IOrderLike, event: string, by?: string) => {
   const restaurantId = order.restaurantId.toString();
-  publish([ROOMS.restaurant(restaurantId), ROOMS.kitchen(restaurantId)], event, signalOf(order));
+  publish([ROOMS.restaurant(restaurantId) /* , ROOMS.kitchen(restaurantId) — paused */], event, signalOf(order));
   tableChanged(restaurantId, order.tableId.toString(), by);
 };
 
 /** A new order (diners' cart or a waiter). `by` = member key of the diner who sent it, if a diner did. */
 export const orderPlaced = (order: IOrderLike, by?: string): void =>
-  toStaffAndKitchen(order, RESTAURANT_EVENTS.NEW_ORDER, by);
+  toStaff(order, RESTAURANT_EVENTS.NEW_ORDER, by);
 
 /** An order's status or items changed. */
 export const orderChanged = (order: IOrderLike): void =>
-  toStaffAndKitchen(order, RESTAURANT_EVENTS.ORDER_STATUS_UPDATED);
+  toStaff(order, RESTAURANT_EVENTS.ORDER_STATUS_UPDATED);

@@ -14,7 +14,7 @@ import type { IPlatformStats } from '../types';
 
 const PAGE = {
   TITLE: 'Platform overview',
-  SUBTITLE: 'Restaurants onboarded on Dinelume and requests waiting for review.',
+  SUBTITLE: 'Restaurants onboarded on DineLume and requests waiting for review.',
   TOTAL: 'Total restaurants',
   PENDING_TITLE: 'Waiting for approval',
   VIEW_ALL: 'View all pending →',

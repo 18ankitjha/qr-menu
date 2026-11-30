@@ -8,7 +8,7 @@ import { IJoinAck, ISocketData } from '../interfaces/realtime.interface';
 // ============================================================
 // Room handlers — what a browser may listen to.
 //   restaurant room : owner or an active waiter of THAT restaurant (checked against the DB on every join)
-//   kitchen room    : anyone with the restaurant id (same as the kitchen REST endpoint); order signals only
+//   kitchen room    : PAUSED (live kitchen board not in scope yet) — joins are not handled
 //   table room      : anyone with the table id; it only ever receives "refetch" pings, no data
 // Every join answers with an ack ({ ok, error }) so the browser can tell "connected" from "really listening".
 // ============================================================
@@ -49,8 +49,9 @@ const leave = (socket: Socket, room: (id: string) => string, id: unknown) => {
 export const registerRoomHandlers = (socket: Socket): void => {
   socket.on(CLIENT_EVENTS.JOIN_RESTAURANT_ROOM, (id, ack) => void joinRestaurant(socket, id, ack));
   socket.on(CLIENT_EVENTS.LEAVE_RESTAURANT_ROOM, (id) => leave(socket, ROOMS.restaurant, id));
-  socket.on(CLIENT_EVENTS.JOIN_KITCHEN_ROOM, (id, ack) => void joinOpenRoom(socket, ROOMS.kitchen, id, ack));
-  socket.on(CLIENT_EVENTS.LEAVE_KITCHEN_ROOM, (id) => leave(socket, ROOMS.kitchen, id));
+  // Kitchen board room — PAUSED: live kitchen board is not in scope yet.
+  // socket.on(CLIENT_EVENTS.JOIN_KITCHEN_ROOM, (id, ack) => void joinOpenRoom(socket, ROOMS.kitchen, id, ack));
+  // socket.on(CLIENT_EVENTS.LEAVE_KITCHEN_ROOM, (id) => leave(socket, ROOMS.kitchen, id));
   socket.on(CLIENT_EVENTS.JOIN_TABLE_ROOM, (id, ack) => void joinOpenRoom(socket, ROOMS.table, id, ack));
   socket.on(CLIENT_EVENTS.LEAVE_TABLE_ROOM, (id) => leave(socket, ROOMS.table, id));
 };

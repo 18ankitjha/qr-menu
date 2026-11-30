@@ -1,4 +1,4 @@
-# CI — every push to main and every PR builds the API + all four front-ends.
+# CI — every push to main and every PR builds the API + the front-ends (kitchen board paused, not built).
 # On a push to main, once every build passes, the deploy job calls Render's Deploy Hook.
 name: CI
 
@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        package: [server, client/admin, client/menu, client/kitchen, client/super-admin]
+        package: [server, client/admin, client/menu, client/super-admin] # client/kitchen paused
     defaults:
       run:
         working-directory: ${{ matrix.package }}

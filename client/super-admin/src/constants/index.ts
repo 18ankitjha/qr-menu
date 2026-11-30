@@ -120,7 +120,7 @@ const CURRENCY = '₹';
 
 const MESSAGES = {
   APP_TITLE: 'Super Admin',
-  LOGIN_TITLE: 'Dinelume — Platform Console',
+  LOGIN_TITLE: 'DineLume — Platform Console',
   LOGIN_SUBTITLE: 'Review restaurant onboarding, approve requests and manage suspensions.',
   LOGIN_BUTTON: 'Sign in with Google',
   ACCESS_DENIED_TITLE: 'Access denied',
@@ -134,12 +134,17 @@ const MESSAGES = {
   REASON_PLACEHOLDER: 'e.g. FSSAI licence verified on call',
 };
 
-/** The Dinelume logo (public/logo.svg; also the favicon). */
+/** The DineLume logo (public/logo.svg; also the favicon) and its version for dark backgrounds. */
 const LOGO_URL = `${import.meta.env.BASE_URL}logo.svg`;
+const LOGO_DARK_URL = `${import.meta.env.BASE_URL}logo-dark.svg`;
+/** The wordmark: "Dine" + "Lume" in brand orange. */
+const BRAND = { DINE: 'Dine', LUME: 'Lume' } as const;
 
 export {
   API_BASE_URL,
   LOGO_URL,
+  LOGO_DARK_URL,
+  BRAND,
   ROUTES,
   API_ENDPOINTS,
   RESTAURANT_STATUS,

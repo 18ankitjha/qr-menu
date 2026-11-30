@@ -12,10 +12,8 @@ import {
 import { ORDER_MESSAGES } from '../constants/order.constants';
 import {
   OrderStatus,
-  ACTIVE_ORDER_STATUSES,
-  TERMINAL_ORDER_STATUSES,
+  // ACTIVE_ORDER_STATUSES, TERMINAL_ORDER_STATUSES, APP_CONSTANTS — only used by the paused kitchen query
   NON_BILLABLE_ORDER_STATUSES,
-  APP_CONSTANTS,
   ERROR_MESSAGES,
 } from '../../../config/constants';
 import { createAppError } from '../../../middlewares/error.middleware';
@@ -274,29 +272,30 @@ export const unmarkOrdersBilled = async (billId: string): Promise<void> => {
 
 /**
  * Get kitchen orders: active + delivered/cancelled within last 30 minutes.
+ * PAUSED: live kitchen board is not in scope yet.
  */
-export const getKitchenOrders = async (
-  restaurantId: string
-): Promise<IOrder[]> => {
-  const thirtyMinutesAgo = new Date(
-    Date.now() - APP_CONSTANTS.KITCHEN_ORDER_VISIBILITY_MINUTES * 60 * 1000
-  );
-
-  return OrderModel.find({
-    restaurantId,
-    $or: [
-      // Active orders — always visible
-      { status: { $in: ACTIVE_ORDER_STATUSES } },
-      // Terminal orders — only if updated within last 30 min
-      {
-        status: { $in: TERMINAL_ORDER_STATUSES },
-        updatedAt: { $gte: thirtyMinutesAgo },
-      },
-    ],
-  })
-    .sort({ createdAt: -1 })
-    .lean();
-};
+// export const getKitchenOrders = async (
+//   restaurantId: string
+// ): Promise<IOrder[]> => {
+//   const thirtyMinutesAgo = new Date(
+//     Date.now() - APP_CONSTANTS.KITCHEN_ORDER_VISIBILITY_MINUTES * 60 * 1000
+//   );
+//
+//   return OrderModel.find({
+//     restaurantId,
+//     $or: [
+//       // Active orders — always visible
+//       { status: { $in: ACTIVE_ORDER_STATUSES } },
+//       // Terminal orders — only if updated within last 30 min
+//       {
+//         status: { $in: TERMINAL_ORDER_STATUSES },
+//         updatedAt: { $gte: thirtyMinutesAgo },
+//       },
+//     ],
+//   })
+//     .sort({ createdAt: -1 })
+//     .lean();
+// };
 
 /**
  * Update order status with transition validation.

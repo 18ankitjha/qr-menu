@@ -34,14 +34,14 @@ const restaurantOfOrder = async (req: Request) =>
 
 // Customers order through /table-session (Google sign-in + shared table cart); there is no anonymous order route.
 
-// ---- Kitchen route (no auth, scoped by restaurantId) ----
+// ---- Kitchen route (no auth, scoped by restaurantId) — PAUSED: live kitchen board is not in scope yet ----
 
 // GET /order/getKitchenOrders/:restaurantId
-router.get(
-  '/getKitchenOrders/:restaurantId',
-  validateParams(restaurantIdParamSchema),
-  OrderController.getKitchenOrders
-);
+// router.get(
+//   '/getKitchenOrders/:restaurantId',
+//   validateParams(restaurantIdParamSchema),
+//   OrderController.getKitchenOrders
+// );
 
 // ---- Restaurant routes (owner or waiter) ----
 

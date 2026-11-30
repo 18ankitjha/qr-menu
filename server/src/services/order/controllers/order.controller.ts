@@ -26,7 +26,7 @@ export const placeOrderByStaff = asyncHandler(async (req: Request, res: Response
     },
   });
 
-  // Staff, kitchen and the diners at the table all see the waiter's order live
+  // Staff and the diners at the table both see the waiter's order live
   OrderPublisher.orderPlaced(order);
 
   sendSuccess(res, order, ORDER_MESSAGES.STAFF_ORDER_PLACED(order.tableNumber), 201);
@@ -50,13 +50,13 @@ export const getByTable = asyncHandler(async (req: Request, res: Response) => {
 });
 
 /**
- * GET /order/getKitchenOrders/:restaurantId
+ * GET /order/getKitchenOrders/:restaurantId — PAUSED: live kitchen board is not in scope yet.
  */
-export const getKitchenOrders = asyncHandler(async (req: Request, res: Response) => {
-  const restaurantId = req.params.restaurantId as string;
-  const orders = await OrderDM.getKitchenOrders(restaurantId);
-  sendSuccess(res, orders, 'Kitchen orders fetched');
-});
+// export const getKitchenOrders = asyncHandler(async (req: Request, res: Response) => {
+//   const restaurantId = req.params.restaurantId as string;
+//   const orders = await OrderDM.getKitchenOrders(restaurantId);
+//   sendSuccess(res, orders, 'Kitchen orders fetched');
+// });
 
 /**
  * PATCH /order/setStatus/:orderId
@@ -85,7 +85,7 @@ export const updateItems = asyncHandler(async (req: Request, res: Response) => {
     },
   });
 
-  // The kitchen board refetches on any order update; diners see the new items live
+  // Staff screens refetch on any order update; diners see the new items live
   OrderPublisher.orderChanged(order);
 
   sendSuccess(res, order, ORDER_MESSAGES.ORDER_UPDATED);

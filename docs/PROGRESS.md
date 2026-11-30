@@ -1,4 +1,4 @@
-# Dinelume — Project Progress & Context
+# DineLume — Project Progress & Context
 
 > Living handoff document: what exists, what was done, what is planned, and how to run it.
 > Keep it updated at the end of each work session. **Last updated: 22 Nov 2026.**
@@ -776,14 +776,29 @@ order. Dish details are cached 60 s (`DISH_CACHE_MS`).
 - **Simpler category adding:** "+ Add Category" always makes a top-level category; ➕ on a row adds inside that row (no
   parent picker). Only Edit has "Move inside" to move a category.
 
-### 6d.20 Renamed to Dinelume + logo
+### 6d.20 Renamed to DineLume + logo
 
-- **Name:** every user-facing "QR Menu" is now "Dinelume" (page titles, login screens, sidebars, landing page,
+- **Name:** every user-facing "QR Menu" is now "DineLume" (page titles, login screens, sidebars, landing page,
   approval/suspension messages, dev gateway, docs, package names, `.env.example` DB name).
-- **Logo:** original SVG (white serving dome + spark on an orange tile) at `client/<app>/public/logo.svg`, used as the
-  favicon and via `LOGO_URL` in the admin/super-admin sidebar, mobile top bar and login. Landing has it inline.
+- **Logo:** the brand plate icon (plate with orange top arc + three glow arcs, fork and spoon), drawn as SVG at
+  `client/<app>/public/logo.svg` (light backgrounds: favicon, logins via `LOGO_URL`) and
+  `client/{admin,super-admin}/public/logo-dark.svg` (dark sidebar + mobile top bar via `LOGO_DARK_URL`). Landing has it inline.
+- **Wordmark:** "Dine" + "Lume" in orange `#E37A2A` (`BRAND` constant, `.brand-lume`) in the sidebars, mobile top bars
+  and landing nav; sidebars show a small caption ("Restaurant Admin" / "Super Admin").
 - **Kept on purpose (renaming breaks live data):** Cloudinary folder `qr-menu/…`, the staff-PIN key info
   `qr-menu:staff-pin:v1`, diners' localStorage keys `qr_menu_*`, the Render service name, the repo/folder name.
+
+### 6d.21 Live kitchen board paused
+
+Not our focus right now, so it is switched off but kept (commented out, not deleted) so it can come back:
+- **Not run / built / served:** dropped from root `npm run dev`, `npm run build` (so Render skips it), `install:all`
+  and the CI matrix; the gateway route and the server's `/kitchen/` static hosting are commented out.
+  `npm run dev:kitchen` / `build:kitchen` still exist for manual use; `client/kitchen` code is untouched.
+- **API:** `GET /order/getKitchenOrders/:restaurantId` (route, controller, DM query) commented out.
+- **Realtime:** the `kitchen:<restaurantId>` room is no longer joinable and order events go to staff + table only.
+- **Other:** kitchen origin removed from CORS, seed no longer prints the kitchen URL, landing page sells
+  "Live orders" for staff instead of a kitchen board.
+- **To re-enable:** search for `paused` / `PAUSED` near "kitchen" and uncomment; add kitchen back to the root scripts and CI.
 
 ---
 

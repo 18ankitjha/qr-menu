@@ -230,7 +230,7 @@ const Orders = () => {
   );
 
   const renderOrder = (order: IOrder) => {
-    // Billed or paid: the order is settled — no status buttons (the kitchen board can still move it along).
+    // Billed or paid: the order is settled — no status buttons (the kitchen board, when re-enabled, could still move it along).
     const transitions = view === 'completed' || order.billId ? [] : STATUS_TRANSITIONS[order.status] || [];
     return (
       <div key={order._id} className="order-card">

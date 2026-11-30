@@ -7,7 +7,7 @@ THE ARCHITECTURE SHOULD NOT BE TIGHETLY COUPLED.
 THE CODE SHOULD BE IN TYPESCRIPT WITH PROPER INTERFACING .USE CONSTANTS. EACH API WILL HAVE ITS OWN FILE. THERE SHOULD BE SEPERATE INTERFACE FOLDER. WE WILL HAVE DM LAYER AND DM FUNCTION SHOULD BE PROPER. I WANT DM LAYER TO BE CALLED FROM API NOT DM DIRECTLY. ADD PROPER VALIDATIONS
 WE CAN USE GOOGLE AUTH FOR AUTHENTICATION . LET ME KNOW WHAT ELSE DO U KNOW. THE IMAGES CAN BE STORED IN CLOUDFRONT. MONGO SHOULD ONLY STORE URL
 
-# Dinelume — Smart Restaurant Ordering System (v2 — Updated)
+# DineLume — Smart Restaurant Ordering System (v2 — Updated)
 
 ## Problem Statement
 
@@ -712,7 +712,7 @@ export const calculateDistanceInMeters = (
 - Kitchen 30-min rule: verify delivered orders disappear after 30 min
 - Theme customization: change colors/layout and verify customer menu reflects changes
 
-# Dinelume — Execution Tracker
+# DineLume — Execution Tracker
 
 ## Phase 1: Server Foundation
 - [ ] Initialize Node.js + TypeScript project

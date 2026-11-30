@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dinelume — scan-to-order for restaurants</title>
-<meta name="description" content="Dinelume lets diners scan a table QR to browse your menu, order together and call a waiter — with a live kitchen board and one-tap bills for your staff.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='dl-bg' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23FF9A3D'/><stop offset='1' stop-color='%23E5482B'/></linearGradient></defs><rect width='64' height='64' rx='16' fill='url(%23dl-bg)'/><path d='M17 41a15 15 0 0 1 30 0Z' fill='%23fff'/><circle cx='32' cy='24.5' r='2.6' fill='%23fff'/><rect x='12' y='43' width='40' height='4.5' rx='2.25' fill='%23fff'/><path d='M47 8.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9Z' fill='%23FFF1C9'/></svg>">
+<title>DineLume — scan-to-order for restaurants</title>
+<meta name="description" content="DineLume lets diners scan a table QR to browse your menu, order together and call a waiter — with live orders and one-tap bills for your staff.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path d='M21.22 11.89A25.5 25.5 0 0 1 42.78 11.89M22.25 8.22A28.5 28.5 0 0 1 41.75 8.22M23.85 4.57A31.5 31.5 0 0 1 40.15 4.57' fill='none' stroke='%23E37A2A' stroke-width='1.8' stroke-linecap='round' opacity='0.55'/><circle cx='32' cy='35' r='22' fill='%23fff' stroke='%232E2926' stroke-width='3.2'/><path d='M12.95 24A22 22 0 0 1 51.05 24' fill='none' stroke='%23E37A2A' stroke-width='3.4' stroke-linecap='round'/><circle cx='32' cy='35' r='15.5' fill='none' stroke='%23CFCAC6' stroke-width='1.3'/><g fill='none' stroke='%232E2926' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'><path d='M24 25.5v4.5a3 3 0 0 0 6 0v-4.5M27 25.5v6.5M27 33v12'/><ellipse cx='37' cy='29' rx='3.1' ry='4.6'/><path d='M37 33.6V45'/></g></svg>">
 <!-- Served at "/" by the API server in production and by the dev gateway locally. Keep it self-contained. -->
 <style>
 :root{--accent:#ff6b35;--accent-dark:#e85a24;--ink:#111827;--muted:#4b5563;--soft:#fff7f2;--line:#f1e4dc;--radius:18px}
@@ -26,7 +26,8 @@ a{color:inherit}
 header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid #f3f4f6}
 .nav{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;text-decoration:none}
-.brand-mark{display:block;width:34px;height:34px;flex:none}
+.brand-mark{display:block;width:38px;height:38px;flex:none}
+.brand-lume{color:#E37A2A}
 .nav-links{display:flex;align-items:center;gap:22px;font-size:15px}
 .nav-links a{text-decoration:none;color:var(--muted)}
 .nav-links a:hover{color:var(--ink)}
@@ -137,7 +138,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="dl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset="1" stop-color="#E5482B"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#dl-bg)"/><path d="M17 41a15 15 0 0 1 30 0Z" fill="#fff"/><circle cx="32" cy="24.5" r="2.6" fill="#fff"/><rect x="12" y="43" width="40" height="4.5" rx="2.25" fill="#fff"/><path d="M47 8.5l1.9 5.1 5.1 1.9-5.1 1.9-1.9 5.1-1.9-5.1-5.1-1.9 5.1-1.9Z" fill="#FFF1C9"/></svg>Dinelume</a>
+    <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M21.22 11.89A25.5 25.5 0 0 1 42.78 11.89M22.25 8.22A28.5 28.5 0 0 1 41.75 8.22M23.85 4.57A31.5 31.5 0 0 1 40.15 4.57" fill="none" stroke="#E37A2A" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/><circle cx="32" cy="35" r="22" fill="#fff" stroke="#2E2926" stroke-width="3.2"/><path d="M12.95 24A22 22 0 0 1 51.05 24" fill="none" stroke="#E37A2A" stroke-width="3.4" stroke-linecap="round"/><circle cx="32" cy="35" r="15.5" fill="none" stroke="#CFCAC6" stroke-width="1.3"/><g fill="none" stroke="#2E2926" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 25.5v4.5a3 3 0 0 0 6 0v-4.5M27 25.5v6.5M27 33v12"/><ellipse cx="37" cy="29" rx="3.1" ry="4.6"/><path d="M37 33.6V45"/></g></svg><span>Dine<span class="brand-lume">Lume</span></span></a>
     <nav class="nav-links" aria-label="Sections">
       <a href="#how">How it works</a>
       <a href="#features">Features</a>
@@ -156,7 +157,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow">📲 No app to install — just scan</span>
-        <h1>Your menu on every table.<br><span>Orders straight to the kitchen.</span></h1>
+        <h1>Your menu on every table.<br><span>Orders straight to your staff.</span></h1>
         <p class="lead">Guests scan the QR on their table to browse your menu, order together from one shared cart and call a waiter. Your staff see every order live and print the bill in one tap.</p>
         <div class="hero-ctas">
           <a class="btn btn-primary" href="/admin/login">Register your restaurant →</a>
@@ -178,7 +179,8 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
           </div>
         </div>
         <div class="float float-1">🔔<span><b>Table 5 called a waiter</b><small>Riya · just now</small></span></div>
-        <div class="float float-2">👨‍🍳<span><b>2 orders cooking</b><small>Kitchen board</small></span></div>
+        <!-- Kitchen board paused: <div class="float float-2">👨‍🍳<span><b>2 orders cooking</b><small>Kitchen board</small></span></div> -->
+        <div class="float float-2">🧾<span><b>New order · Table 3</b><small>Orders screen</small></span></div>
         <div class="qr-tag">TABLE 5
           <svg width="56" height="56" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#111827" fill-rule="evenodd" d="M0 0h3v3H0zM1 1v1h1V1zM4 0h3v3H4zM5 1v1h1V1zM0 4h3v3H0zM1 5v1h1V5zM4 4h1v1H4zM5 5h1v1H5zM6 4h1v1H6zM4 6h1v1H4zM6 6h1v1H6z"/></svg>
         </div>
@@ -225,7 +227,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
         <div class="step"><h3>Register</h3><p>Sign in with Google and add your restaurant’s details. We review and approve it.</p></div>
         <div class="step"><h3>Build your menu</h3><p>Add categories and dishes with photos, prices, veg/non-veg, spice level and allergens.</p></div>
         <div class="step"><h3>Add tables</h3><p>Add one table or fifty — each gets its own QR. Download printable cards with the table number.</p></div>
-        <div class="step"><h3>Start serving</h3><p>Guests scan and order (or just browse), the kitchen cooks from a live board and staff bill in one tap.</p></div>
+        <div class="step"><h3>Start serving</h3><p>Guests scan and order (or just browse), staff see every order live and bill in one tap.</p></div>
       </div>
     </div>
   </section>
@@ -239,7 +241,8 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
       <div class="features">
         <div class="feature"><span class="ico">🛒</span><h3>Shared table cart</h3><p>Everyone at the table adds to one live cart, and anyone can send the order.</p></div>
         <div class="feature"><span class="ico">🔔</span><h3>Call-waiter alerts</h3><p>A tap on the guest’s phone rings your waiters with the table number.</p></div>
-        <div class="feature"><span class="ico">👨‍🍳</span><h3>Live kitchen board</h3><p>New orders appear instantly; cooks move them from cooking to ready.</p></div>
+        <!-- Kitchen board paused: <div class="feature"><span class="ico">👨‍🍳</span><h3>Live kitchen board</h3><p>New orders appear instantly; cooks move them from cooking to ready.</p></div> -->
+        <div class="feature"><span class="ico">⚡</span><h3>Live orders</h3><p>New orders show up instantly on staff screens, grouped by table.</p></div>
         <div class="feature"><span class="ico">🧾</span><h3>One-tap bills</h3><p>GST and service charge added for you. Mark paid by cash, UPI or card; PDF ready.</p></div>
         <div class="feature"><span class="ico">👀</span><h3>Menu-only mode</h3><p>Prefer waiters to take orders? Let guests browse and call a waiter instead.</p></div>
         <div class="feature"><span class="ico">🎨</span><h3>Your brand</h3><p>Your logo, colours, font and layout on the menu guests see.</p></div>
@@ -281,7 +284,7 @@ footer{padding:36px 0 44px;color:var(--muted);font-size:14px}
 
 <footer>
   <div class="wrap foot">
-    <span>© Dinelume · Scan-to-order for restaurants</span>
+    <span>© DineLume · Scan-to-order for restaurants</span>
     <span><a href="#how">How it works</a><a href="#features">Features</a><a href="/admin/login">Owner sign in</a><a href="/admin/login?staff=1">Staff login</a></span>
   </div>
 </footer>

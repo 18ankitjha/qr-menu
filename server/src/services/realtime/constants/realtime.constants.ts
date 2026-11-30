@@ -3,7 +3,7 @@
 //
 // Rooms (a room = a group of open connections that receive the same pushes):
 //   restaurant:<restaurantId>  → signed-in staff of one restaurant (owner, waiters). Checked on join.
-//   kitchen:<restaurantId>     → the kitchen board (no login today): order signals only.
+//   kitchen:<restaurantId>     → the kitchen board — PAUSED (not joined or published to right now).
 //   table:<tableId>            → diners' phones at one table: "refetch" pings (orders, alerts, bill, who joined).
 //   cart:<sessionId>           → diners' phones in one table session: the live shared cart itself (members only).
 //
@@ -28,7 +28,7 @@ export const CLIENT_EVENTS = {
   CART_SET: 'cart_set',
 } as const;
 
-/** Sent by the server to staff (restaurant room); order events also go to the kitchen room. */
+/** Sent by the server to staff (restaurant room). (Order events would also go to the kitchen room — paused.) */
 export const RESTAURANT_EVENTS = {
   /** A new order was placed (by diners or staff). Payload: IOrderSignal. */
   NEW_ORDER: 'new_order',

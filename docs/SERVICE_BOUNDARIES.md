@@ -1,4 +1,4 @@
-# Dinelume — Service Boundaries (microservice-ready modular monolith)
+# DineLume — Service Boundaries (microservice-ready modular monolith)
 
 **Goal:** keep shipping a single deployable now, but structure it so any module can later be lifted
 out into its own microservice **without rewriting business logic**. This document defines:

@@ -1,4 +1,4 @@
-# Dinelume — System Design (v3)
+# DineLume — System Design (v3)
 
 This document has two parts:
 

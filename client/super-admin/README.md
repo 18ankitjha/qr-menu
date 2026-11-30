@@ -1,6 +1,6 @@
-# Dinelume — Super Admin
+# DineLume — Super Admin
 
-Platform console for the Dinelume team (1–2 people). It lets you:
+Platform console for the DineLume team (1–2 people). It lets you:
 
 - See how many restaurants are onboarded, by status (pending / active / suspended / rejected).
 - Review restaurant details: owner, address, GPS, menu and table setup, order totals, status history.

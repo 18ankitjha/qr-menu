@@ -3,7 +3,7 @@
 //
 //   http://localhost:8080/admin/...        → restaurant admin  (Vite :5173)
 //   http://localhost:8080/menu/...         → customer menu     (Vite :5174)
-//   http://localhost:8080/kitchen/...      → kitchen board     (Vite :5175)
+//   http://localhost:8080/kitchen/...      → kitchen board     (Vite :5175) — PAUSED, not started
 //   http://localhost:8080/super-admin/...  → super admin       (Vite :5176)
 //   http://localhost:8080/api/...          → API server        (:5001)
 //   http://localhost:8080/socket.io/...    → API server        (:5001, WebSocket)
@@ -29,7 +29,8 @@ const ROUTES = [
   { prefix: '/health', target: API, name: 'API server', start: 'npm run dev:server' },
   { prefix: '/super-admin', target: 'http://localhost:5176', name: 'Super admin', start: 'npm run dev:super-admin', app: true },
   { prefix: '/admin', target: 'http://localhost:5173', name: 'Restaurant admin', start: 'npm run dev:admin', app: true },
-  { prefix: '/kitchen', target: 'http://localhost:5175', name: 'Kitchen board', start: 'npm run dev:kitchen', app: true },
+  // Kitchen board — PAUSED (live kitchen board not in scope yet):
+  // { prefix: '/kitchen', target: 'http://localhost:5175', name: 'Kitchen board', start: 'npm run dev:kitchen', app: true },
   { prefix: '/menu', target: 'http://localhost:5174', name: 'Customer menu', start: 'npm run dev:menu', app: true },
 ];
 
@@ -56,8 +57,8 @@ tr{border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin-bottom:12
 
 const devNotesPage = () =>
   page(
-    'Dinelume — local dev notes',
-    `<h1>Dinelume — local dev notes</h1>
+    'DineLume — local dev notes',
+    `<h1>DineLume — local dev notes</h1>
 <p>The public landing page is at <a href="/">/</a>. This page is only served by the local dev gateway.</p>
 <h2>Who logs in where</h2>
 <table>
@@ -67,7 +68,6 @@ const devNotesPage = () =>
 <td>Restaurant code (6 digits) + username + PIN — the owner finds all three on <em>Admin → Staff</em>
 (and can share <code>/admin/login?code=&lt;restaurantCode&gt;</code> to prefill the code)</td></tr>
 <tr><td>Super admin</td><td><a href="/super-admin/">/super-admin/</a></td><td>Google (email in <code>SUPER_ADMIN_EMAILS</code>)</td></tr>
-<tr><td>Kitchen</td><td><code>/kitchen/?restaurant=&lt;restaurantId&gt;</code></td><td>no login (yet)</td></tr>
 <tr><td>Customer</td><td><code>/menu/t/&lt;qrToken&gt;</code></td><td>scan the table QR (or Admin → Tables → Open menu); Google sign-in to order</td></tr>
 </table>
 <h2>Apps</h2><ul>
@@ -149,7 +149,7 @@ server.on('upgrade', (req, socket, head) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`Dinelume dev gateway → http://localhost:${PORT}`);
+  console.log(`DineLume dev gateway → http://localhost:${PORT}`);
   for (const route of ROUTES) {
     console.log(`  ${route.prefix.padEnd(13)} → ${route.target}  (${route.name})`);
   }

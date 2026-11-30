@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { MESSAGES, NAV_ITEMS, ROUTES, LOGO_URL } from '../constants';
+import { MESSAGES, NAV_ITEMS, ROUTES, LOGO_DARK_URL, BRAND } from '../constants';
 import './Layout.css';
 import './ui.css';
 
@@ -50,16 +50,25 @@ const Layout = () => {
         >
           ☰
         </button>
-        <img className="mobile-topbar-logo" src={LOGO_URL} alt="" />
-        <span className="mobile-topbar-title">{MESSAGES.APP_TITLE}</span>
+        <img className="mobile-topbar-logo" src={LOGO_DARK_URL} alt="" />
+        <span className="mobile-topbar-title">
+          {BRAND.DINE}
+          <span className="brand-lume">{BRAND.LUME}</span>
+        </span>
       </header>
 
       <div className="sidebar-overlay" onClick={closeDrawer} aria-hidden="true" />
 
       <aside id="admin-sidebar" className={`sidebar ${drawerOpen ? 'sidebar--open' : ''}`}>
         <div className="sidebar-header">
-          <img className="sidebar-logo" src={LOGO_URL} alt="" />
-          <h1 className="sidebar-title">{MESSAGES.APP_TITLE}</h1>
+          <img className="sidebar-logo" src={LOGO_DARK_URL} alt="" />
+          <div className="sidebar-brand">
+            <h1 className="sidebar-title">
+              {BRAND.DINE}
+              <span className="brand-lume">{BRAND.LUME}</span>
+            </h1>
+            <span className="sidebar-caption">{MESSAGES.APP_TITLE}</span>
+          </div>
         </div>
 
         <nav className="sidebar-nav">
